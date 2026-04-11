@@ -1,5 +1,6 @@
 import React from 'react';
 import { useFeeStore } from '../../store/useFeeStore';
+import StatCard from '../../components/common/StatCard';
 
 export default function FeeDashboard() {
   const { totalFees, pendingPayments, recentTransactions } = useFeeStore();
@@ -21,69 +22,34 @@ export default function FeeDashboard() {
 
       {/* Top Summary Cards */}
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 border-l-4 border-l-emerald-500 relative transition-transform hover:-translate-y-1">
-          <div className="flex justify-between items-start">
-            <div>
-              <p className="text-[10px] font-bold text-neutral-500 dark:text-neutral-400 tracking-widest uppercase">Total Collected</p>
-              <h3 className="text-2xl font-black mt-1 text-slate-900 dark:text-white">${(totalFees / 1000).toFixed(1)}K</h3>
-            </div>
-            <div className="bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 p-2 rounded-xl">
-              <span className="material-symbols-outlined" data-icon="payments">payments</span>
-            </div>
-          </div>
-          <div className="mt-4 flex items-center gap-1 text-emerald-600 text-xs font-bold">
-            <span className="material-symbols-outlined text-xs">trending_up</span>
-            <span>12% from last term</span>
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 border-l-4 border-l-amber-500 relative transition-transform hover:-translate-y-1">
-          <div className="flex justify-between items-start">
-            <div>
-              <p className="text-[10px] font-bold text-neutral-500 dark:text-neutral-400 tracking-widest uppercase">Pending Payments</p>
-              <h3 className="text-2xl font-black mt-1 text-slate-900 dark:text-white">{pendingPayments}</h3>
-            </div>
-            <div className="bg-amber-100 dark:bg-amber-950/40 text-amber-600 p-2 rounded-xl">
-              <span className="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
-            </div>
-          </div>
-          <div className="mt-4 flex items-center gap-1 text-amber-600 text-xs font-bold">
-            <span className="material-symbols-outlined text-xs">schedule</span>
-            <span>Due in 14 days</span>
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 border-l-4 border-l-indigo-500 relative transition-transform hover:-translate-y-1">
-          <div className="flex justify-between items-start">
-            <div>
-              <p className="text-[10px] font-bold text-neutral-500 dark:text-neutral-400 tracking-widest uppercase">Students Paid</p>
-              <h3 className="text-2xl font-black mt-1 text-slate-900 dark:text-white">3,840</h3>
-            </div>
-            <div className="bg-indigo-100 dark:bg-indigo-950/40 text-indigo-600 p-2 rounded-xl">
-              <span className="material-symbols-outlined" data-icon="group">group</span>
-            </div>
-          </div>
-          <div className="mt-4 flex items-center gap-1 text-indigo-600 text-xs font-bold">
-            <span className="material-symbols-outlined text-xs">check_circle</span>
-            <span>82% of total</span>
-          </div>
-        </div>
-
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 border-l-4 border-l-rose-500 relative transition-transform hover:-translate-y-1">
-          <div className="flex justify-between items-start">
-            <div>
-              <p className="text-[10px] font-bold text-neutral-500 dark:text-neutral-400 tracking-widest uppercase">Total Defaulters</p>
-              <h3 className="text-2xl font-black mt-1 text-slate-900 dark:text-white">124</h3>
-            </div>
-            <div className="bg-rose-100 dark:bg-rose-950/40 text-rose-600 p-2 rounded-xl">
-              <span className="material-symbols-outlined" data-icon="warning">warning</span>
-            </div>
-          </div>
-          <div className="mt-4 flex items-center gap-1 text-rose-600 text-xs font-bold">
-            <span className="material-symbols-outlined text-xs">priority_high</span>
-            <span>Immediate Action</span>
-          </div>
-        </div>
+        <StatCard 
+          label="Total Collected" 
+          value={`$${(totalFees / 1000).toFixed(1)}K`} 
+          subtext="12% from last term" 
+          icon="payments" 
+          color="emerald" 
+        />
+        <StatCard 
+          label="Pending Payments" 
+          value={pendingPayments.toString()} 
+          subtext="Due in 14 days" 
+          icon="pending_actions" 
+          color="amber" 
+        />
+        <StatCard 
+          label="Students Paid" 
+          value="3,840" 
+          subtext="82% of total" 
+          icon="group" 
+          color="indigo" 
+        />
+        <StatCard 
+          label="Total Defaulters" 
+          value="124" 
+          subtext="Immediate Action" 
+          icon="warning" 
+          color="rose" 
+        />
       </section>
 
       {/* Analytics Section & Alerts */}

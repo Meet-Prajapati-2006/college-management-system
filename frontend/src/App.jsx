@@ -1,8 +1,10 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+
+// Auth & Shared
 import Login from './pages/Login';
-import AdminDashboard from './pages/AdminDashboard';
-import AttendanceFacultyDashboard from './pages/AttendanceFacultyDashboard';
-import StudentInfoDashboard from './pages/StudentInfoDashboard';
+import AccessDeniedScreen from './pages/AccessDeniedScreen';
+
+// Admin Module (Already modular)
 import AdminLayout from './pages/admin/AdminLayout';
 import AdminOverview from './pages/admin/AdminOverview';
 import AdminStudents from './pages/admin/AdminStudents';
@@ -11,7 +13,21 @@ import AdminCourses from './pages/admin/AdminCourses';
 import AdminFees from './pages/admin/AdminFees';
 import AdminAttendance from './pages/admin/AdminAttendance';
 
-import AccessDeniedScreen from './pages/AccessDeniedScreen';
+// Attendance Module (New)
+import AttendanceLayout from './pages/attendance/AttendanceLayout';
+import AttendanceOverview from './pages/attendance/AttendanceOverview';
+import AttendanceMarking from './pages/attendance/AttendanceMarking';
+import AttendanceLogs from './pages/attendance/AttendanceLogs';
+import AttendanceReports from './pages/attendance/AttendanceReports';
+
+// Student Info Module (New)
+import StudentLayout from './pages/student/StudentLayout';
+import StudentOverview from './pages/student/StudentOverview';
+import StudentList from './pages/student/StudentList';
+import StudentEnrollments from './pages/student/StudentEnrollments';
+import StudentReports from './pages/student/StudentReports';
+
+// Fee Module (Refactored)
 import FeeModule from './pages/fee/FeeModule';
 import FeeDashboard from './pages/fee/FeeDashboard';
 import FeeRecords from './pages/fee/FeeRecords';
@@ -36,15 +52,33 @@ function App() {
           <Route path="attendance" element={<AdminAttendance />} />
         </Route>
         
-        <Route path="/attendance" element={<AttendanceFacultyDashboard />} />
-        <Route path="/student" element={<StudentInfoDashboard />} />
+        {/* Attendance Module Routes */}
+        <Route path="/attendance" element={<AttendanceLayout />}>
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<AttendanceOverview />} />
+          <Route path="mark" element={<AttendanceMarking />} />
+          <Route path="logs" element={<AttendanceLogs />} />
+          <Route path="reports" element={<AttendanceReports />} />
+        </Route>
+
+        {/* Student Info Module Routes */}
+        <Route path="/student" element={<StudentLayout />}>
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<StudentOverview />} />
+          <Route path="list" element={<StudentList />} />
+          <Route path="enrollments" element={<StudentEnrollments />} />
+          <Route path="reports" element={<StudentReports />} />
+        </Route>
+
         <Route path="/access-denied" element={<AccessDeniedScreen />} />
         
-        <Route element={<FeeModule />}>
-          <Route path="/dashboard" element={<FeeDashboard />} />
-          <Route path="/fee-records" element={<FeeRecords />} />
-          <Route path="/payments" element={<Payments />} />
-          <Route path="/fee-reports" element={<FeeReports />} />
+        {/* Fee Module Routes */}
+        <Route path="/fees" element={<FeeModule />}>
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<FeeDashboard />} />
+          <Route path="records" element={<FeeRecords />} />
+          <Route path="payments" element={<Payments />} />
+          <Route path="reports" element={<FeeReports />} />
         </Route>
       </Routes>
     </BrowserRouter>

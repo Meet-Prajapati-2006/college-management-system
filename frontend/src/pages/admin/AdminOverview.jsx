@@ -6,6 +6,7 @@ import {
 } from 'recharts';
 import { useSystemStore } from '../../store/useSystemStore';
 import { useFeeStore } from '../../store/useFeeStore';
+import StatCard from '../../components/common/StatCard';
 
 // --- Mock Chart Data ---
 const attendanceData = [
@@ -51,10 +52,10 @@ export default function AdminOverview() {
   const pendingCourses = courses.filter(c => c.status === 'Pending Approval').length;
 
   return (
-    <>
+    <div className="space-y-8 animate-in fade-in duration-500">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold tracking-tight">System Overview</h1>
-        <button className="text-sm font-semibold bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700 px-4 py-2 rounded-lg hover:shadow-sm transition-all flex items-center gap-2">
+        <button className="text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 px-4 py-2 rounded-lg hover:shadow-sm transition-all flex items-center gap-2">
           <span className="material-symbols-outlined text-sm">download</span> Export Report
         </button>
       </div>
@@ -62,48 +63,40 @@ export default function AdminOverview() {
       {/* SUMMARY CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <Link to="/admin/students" className="block focus:outline-none">
-          <div className="bg-white dark:bg-neutral-900 p-6 rounded-2xl shadow-sm border border-neutral-100 dark:border-neutral-800 flex items-center hover:shadow-md hover:-translate-y-1 transition-all">
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center bg-blue-100 text-blue-600 mr-4`}>
-              <span className="material-symbols-outlined">school</span>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Total Students</p>
-              <p className="text-2xl font-bold text-neutral-900 dark:text-white mt-1">{students.length}</p>
-            </div>
-          </div>
+          <StatCard 
+            label="Total Students" 
+            value={students.length.toString()} 
+            subtext="+12% this year" 
+            icon="school" 
+            color="blue" 
+          />
         </Link>
         <Link to="/admin/faculty" className="block focus:outline-none">
-          <div className="bg-white dark:bg-neutral-900 p-6 rounded-2xl shadow-sm border border-neutral-100 dark:border-neutral-800 flex items-center hover:shadow-md hover:-translate-y-1 transition-all">
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center bg-purple-100 text-purple-600 mr-4`}>
-              <span className="material-symbols-outlined">local_library</span>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Total Faculty</p>
-              <p className="text-2xl font-bold text-neutral-900 dark:text-white mt-1">{faculty.length}</p>
-            </div>
-          </div>
+          <StatCard 
+            label="Total Faculty" 
+            value={faculty.length.toString()} 
+            subtext="Across 12 Depts" 
+            icon="local_library" 
+            color="indigo" 
+          />
         </Link>
         <Link to="/admin/courses" className="block focus:outline-none">
-          <div className="bg-white dark:bg-neutral-900 p-6 rounded-2xl shadow-sm border border-neutral-100 dark:border-neutral-800 flex items-center hover:shadow-md hover:-translate-y-1 transition-all">
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center bg-emerald-100 text-emerald-600 mr-4`}>
-              <span className="material-symbols-outlined">menu_book</span>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Total Courses</p>
-              <p className="text-2xl font-bold text-neutral-900 dark:text-white mt-1">{courses.length}</p>
-            </div>
-          </div>
+          <StatCard 
+            label="Total Courses" 
+            value={courses.length.toString()} 
+            subtext="Active & Pending" 
+            icon="menu_book" 
+            color="emerald" 
+          />
         </Link>
         <Link to="/admin/fees" className="block focus:outline-none">
-          <div className="bg-white dark:bg-neutral-900 p-6 rounded-2xl shadow-sm border border-neutral-100 dark:border-neutral-800 flex items-center hover:shadow-md hover:-translate-y-1 transition-all">
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center bg-amber-100 text-amber-600 mr-4`}>
-              <span className="material-symbols-outlined">account_balance_wallet</span>
-            </div>
-            <div>
-              <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">Fees Collected</p>
-              <p className="text-2xl font-bold text-neutral-900 dark:text-white mt-1">${(totalFees / 1000).toFixed(1)}K</p>
-            </div>
-          </div>
+          <StatCard 
+            label="Fees Collected" 
+            value={`$${(totalFees / 1000).toFixed(1)}K`} 
+            subtext="Q3 Financials" 
+            icon="account_balance_wallet" 
+            color="amber" 
+          />
         </Link>
       </div>
 
@@ -111,7 +104,7 @@ export default function AdminOverview() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Bar Chart: Student Attendance */}
-        <div className="bg-white dark:bg-neutral-900 rounded-2xl p-6 shadow-sm border border-neutral-100 dark:border-neutral-800 flex flex-col">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col">
           <div className="mb-6">
             <h2 className="text-base font-bold text-neutral-800 dark:text-neutral-100">Attendance Overview</h2>
             <p className="text-xs text-neutral-500">Average daily presence across all departments</p>
@@ -130,7 +123,7 @@ export default function AdminOverview() {
         </div>
 
         {/* Line Chart: Monthly Fees */}
-        <div className="bg-white dark:bg-neutral-900 rounded-2xl p-6 shadow-sm border border-neutral-100 dark:border-neutral-800 flex flex-col">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col">
           <div className="mb-6">
             <h2 className="text-base font-bold text-neutral-800 dark:text-neutral-100">Fee Collection Trend</h2>
             <p className="text-xs text-neutral-500">Monthly revenue aggregation (in USD)</p>
@@ -149,7 +142,7 @@ export default function AdminOverview() {
         </div>
 
         {/* Pie Chart: Course Distribution */}
-        <div className="bg-white dark:bg-neutral-900 rounded-2xl p-6 shadow-sm border border-neutral-100 dark:border-neutral-800 flex flex-col">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col">
           <div className="mb-2">
             <h2 className="text-base font-bold text-neutral-800 dark:text-neutral-100">Course Distribution</h2>
             <p className="text-xs text-neutral-500">Student enrollment by major</p>
@@ -179,14 +172,14 @@ export default function AdminOverview() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pb-12">
         
         {/* Student Registration Table */}
-        <div className="lg:col-span-2 bg-white dark:bg-neutral-900 rounded-2xl shadow-sm border border-neutral-100 dark:border-neutral-800">
-          <div className="p-6 border-b border-neutral-100 dark:border-neutral-800 flex justify-between items-center">
+        <div className="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+          <div className="p-6 border-b border-neutral-100 dark:border-neutral-800 flex justify-between items-center text-left">
             <h2 className="text-base font-bold text-neutral-800 dark:text-neutral-100">Recent Registrations</h2>
             <Link to="/admin/students" className="text-blue-600 text-sm font-semibold hover:underline">View All</Link>
           </div>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto text-left">
             <table className="w-full text-left border-collapse">
-              <thead className="bg-neutral-50 dark:bg-neutral-800/50">
+              <thead className="bg-slate-50 dark:bg-slate-800/50">
                 <tr>
                   <th className="px-6 py-4 text-xs font-semibold text-neutral-500 uppercase tracking-wider">Student ID</th>
                   <th className="px-6 py-4 text-xs font-semibold text-neutral-500 uppercase tracking-wider">Name</th>
@@ -219,10 +212,10 @@ export default function AdminOverview() {
         </div>
 
         {/* Right Column: Faculty Activity & Course Summary */}
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6 text-left">
           
           <Link to="/admin/faculty" className="block focus:outline-none flex-1">
-            <div className="bg-white dark:bg-neutral-900 rounded-2xl shadow-sm border border-neutral-100 dark:border-neutral-800 h-full hover:shadow-md transition-all">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 h-full hover:shadow-md transition-all">
               <div className="p-5 border-b border-neutral-100 dark:border-neutral-800">
                 <h2 className="text-base font-bold text-neutral-800 dark:text-neutral-100">Faculty Activity</h2>
               </div>
@@ -246,7 +239,7 @@ export default function AdminOverview() {
           </Link>
 
           <Link to="/admin/courses" className="block focus:outline-none">
-            <div className="bg-white dark:bg-neutral-900 rounded-2xl shadow-sm border border-neutral-100 dark:border-neutral-800 hover:shadow-md transition-all">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-md transition-all">
               <div className="p-5 border-b border-neutral-100 dark:border-neutral-800">
                 <h2 className="text-base font-bold text-neutral-800 dark:text-neutral-100">Course Summary</h2>
               </div>
@@ -258,7 +251,7 @@ export default function AdminOverview() {
                       <p className="text-sm font-semibold text-neutral-800 dark:text-neutral-200">Active Courses</p>
                     </div>
                   </div>
-                  <div className="text-lg font-bold text-neutral-900 dark:text-white bg-neutral-50 dark:bg-neutral-800 px-3 py-1 rounded-lg">
+                  <div className="text-lg font-bold text-neutral-900 dark:text-white bg-neutral-50 dark:bg-slate-800 px-3 py-1 rounded-lg">
                     {activeCourses}
                   </div>
                 </div>
@@ -269,7 +262,7 @@ export default function AdminOverview() {
                       <p className="text-sm font-semibold text-neutral-800 dark:text-neutral-200">Archived Courses</p>
                     </div>
                   </div>
-                  <div className="text-lg font-bold text-neutral-900 dark:text-white bg-neutral-50 dark:bg-neutral-800 px-3 py-1 rounded-lg">
+                  <div className="text-lg font-bold text-neutral-900 dark:text-white bg-neutral-50 dark:bg-slate-800 px-3 py-1 rounded-lg">
                     {archivedCourses}
                   </div>
                 </div>
@@ -280,7 +273,7 @@ export default function AdminOverview() {
                       <p className="text-sm font-semibold text-neutral-800 dark:text-neutral-200">Pending Approval</p>
                     </div>
                   </div>
-                  <div className="text-lg font-bold text-neutral-900 dark:text-white bg-neutral-50 dark:bg-neutral-800 px-3 py-1 rounded-lg">
+                  <div className="text-lg font-bold text-neutral-900 dark:text-white bg-neutral-50 dark:bg-slate-800 px-3 py-1 rounded-lg">
                     {pendingCourses}
                   </div>
                 </div>
@@ -290,6 +283,6 @@ export default function AdminOverview() {
 
         </div>
       </div>
-    </>
+    </div>
   );
 }
