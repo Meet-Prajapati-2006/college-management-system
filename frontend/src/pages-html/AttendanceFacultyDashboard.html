@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CMS - Attendance Faculty Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#410002",
+                        "primary-fixed": "#5e5e5e",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#3a3c3c",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eeeeee",
+                        "primary-container": "#3b3b3b",
+                        "on-tertiary-fixed": "#ffffff",
+                        "secondary-container": "#d5d4d4",
+                        "surface-container-high": "#e8e8e8",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#acabab",
+                        "on-background": "#1a1c1c",
+                        "inverse-primary": "#c6c6c6",
+                        "inverse-surface": "#2f3131",
+                        "on-tertiary-container": "#ffffff",
+                        "secondary-fixed": "#c7c6c6",
+                        "surface-dim": "#dadada",
+                        "primary": "#000000",
+                        "on-surface": "#1a1c1c",
+                        "outline-variant": "#c6c6c6",
+                        "on-primary": "#e2e2e2",
+                        "on-tertiary": "#e2e2e2",
+                        "surface-variant": "#e2e2e2",
+                        "on-secondary-container": "#1b1c1c",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#ffffff",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-primary-fixed": "#ffffff",
+                        "tertiary-fixed": "#5d5f5f",
+                        "background": "#f9f9f9",
+                        "surface": "#f9f9f9",
+                        "surface-bright": "#f9f9f9",
+                        "surface-container-low": "#f3f3f3",
+                        "on-surface-variant": "#474747",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "primary-fixed-dim": "#474747",
+                        "on-tertiary-fixed-variant": "#e2e2e2",
+                        "outline": "#777777",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#737575",
+                        "surface-tint": "#5e5e5e",
+                        "inverse-on-surface": "#f1f1f1",
+                        "secondary": "#5e5e5e",
+                        "on-primary-fixed-variant": "#e2e2e2",
+                        "on-secondary-fixed-variant": "#3b3b3c",
+                        "tertiary-fixed-dim": "#454747"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "0px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-white dark:bg-neutral-900 text-black dark:text-white font-sans tracking-tight docked full-width top-0 border-b-0 flex justify-between items-center w-full px-6 h-16 sticky z-50">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black text-black dark:text-white tracking-tighter">CMS</span>
+<nav class="hidden md:flex gap-6 items-center h-full">
+<a class="text-black dark:text-white font-bold border-b-2 border-black dark:border-white h-16 flex items-center" href="#">Attendance</a>
+<a class="text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors px-2 h-16 flex items-center" href="#">Schedules</a>
+<a class="text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors px-2 h-16 flex items-center" href="#">Faculty</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 mr-4">
+<div class="text-right">
+<p class="text-xs font-bold uppercase tracking-widest leading-none">Jane Smith</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Attendance Faculty</p>
+</div>
+<span class="material-symbols-outlined text-2xl" data-icon="account_circle">account_circle</span>
+</div>
+<button class="text-xs font-bold uppercase tracking-widest border border-outline px-4 py-2 hover:bg-neutral-100 transition-colors">Logout</button>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-screen w-64 left-0 border-r-0 bg-neutral-50 dark:bg-neutral-900 text-black dark:text-white py-8 shrink-0">
+<div class="px-6 mb-10">
+<h2 class="font-sans uppercase tracking-widest text-xs font-bold">FACULTY</h2>
+<p class="text-[10px] text-on-surface-variant mt-1 uppercase">Attendance Dept.</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="bg-black text-white dark:bg-white dark:text-black p-3 flex items-center gap-3 translate-x-1 transition-transform mx-4" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard">dashboard</span>
+<span class="font-sans uppercase tracking-widest text-xs font-bold">Dashboard</span>
+</a>
+<a class="text-neutral-600 dark:text-neutral-400 p-3 flex items-center gap-3 hover:bg-neutral-200 dark:hover:bg-neutral-700 mx-4" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="edit_calendar">edit_calendar</span>
+<span class="font-sans uppercase tracking-widest text-xs font-bold">Mark Attendance</span>
+</a>
+<a class="text-neutral-600 dark:text-neutral-400 p-3 flex items-center gap-3 hover:bg-neutral-200 dark:hover:bg-neutral-700 mx-4" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="groups">groups</span>
+<span class="font-sans uppercase tracking-widest text-xs font-bold">Attendance Records</span>
+</a>
+<a class="text-neutral-600 dark:text-neutral-400 p-3 flex items-center gap-3 hover:bg-neutral-200 dark:hover:bg-neutral-700 mx-4" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="analytics">analytics</span>
+<span class="font-sans uppercase tracking-widest text-xs font-bold">Reports</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto p-8 lg:p-12">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+<div>
+<h1 class="text-primary text-[2.75rem] font-bold tracking-tighter leading-none mb-2">Attendance Management Dashboard</h1>
+<p class="text-on-surface-variant body-lg max-w-2xl">Overview of department attendance metrics and rapid logging tools for current faculty sessions.</p>
+</div>
+<button class="bg-primary text-on-primary px-8 py-4 text-sm font-bold uppercase tracking-widest hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="add_task">add_task</span>
+                    Mark Today's Attendance
+                </button>
+</div>
+<!-- Bento Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col justify-between aspect-video md:aspect-auto">
+<div class="flex justify-between items-start">
+<span class="label-sm uppercase tracking-widest text-on-surface-variant font-bold">Today's Attendance Rate</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<p class="text-5xl font-bold tracking-tighter">94.2%</p>
+<p class="text-xs text-on-surface-variant uppercase mt-2 font-bold tracking-widest">+2.1% FROM YESTERDAY</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col justify-between aspect-video md:aspect-auto">
+<div class="flex justify-between items-start">
+<span class="label-sm uppercase tracking-widest text-on-surface-variant font-bold">Classes Marked</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="calendar_today">calendar_today</span>
+</div>
+<div>
+<p class="text-5xl font-bold tracking-tighter">18 / 24</p>
+<p class="text-xs text-on-surface-variant uppercase mt-2 font-bold tracking-widest">SESSION COMPLETED</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-8 flex flex-col justify-between aspect-video md:aspect-auto">
+<div class="flex justify-between items-start">
+<span class="label-sm uppercase tracking-widest text-on-surface-variant font-bold">Pending Records</span>
+<span class="material-symbols-outlined text-error" data-icon="notification_important">notification_important</span>
+</div>
+<div>
+<p class="text-5xl font-bold tracking-tighter">06</p>
+<p class="text-xs text-error uppercase mt-2 font-bold tracking-widest">REQUIRES IMMEDIATE ACTION</p>
+</div>
+</div>
+</div>
+<!-- Content Area: Asymmetric Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Main Table Section -->
+<div class="lg:col-span-2 space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold tracking-tight uppercase">Recent Activity</h3>
+<div class="flex gap-4">
+<span class="label-sm text-on-surface-variant font-bold border-r border-outline-variant pr-4">FILTER: ALL DEPARTMENTS</span>
+<span class="label-sm text-on-surface-variant font-bold">SORT: NEWEST FIRST</span>
+</div>
+</div>
+<div class="border border-outline-variant bg-surface-container-lowest overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="p-4 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Class ID</th>
+<th class="p-4 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Department / Subject</th>
+<th class="p-4 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Session Time</th>
+<th class="p-4 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Status</th>
+<th class="p-4 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr>
+<td class="p-4 text-xs font-bold">CS-402</td>
+<td class="p-4">
+<p class="text-xs font-bold uppercase">Computer Science</p>
+<p class="text-[10px] text-on-surface-variant">Advanced Algorithms</p>
+</td>
+<td class="p-4 text-xs">09:00 AM - 10:30 AM</td>
+<td class="p-4">
+<span class="inline-block px-2 py-1 text-[9px] font-bold uppercase tracking-widest bg-neutral-200 text-black">COMPLETED</span>
+</td>
+<td class="p-4 text-right">
+<button class="text-[10px] font-bold uppercase tracking-widest hover:underline">View Log</button>
+</td>
+</tr>
+<tr class="bg-surface-container-low/30">
+<td class="p-4 text-xs font-bold">EE-101</td>
+<td class="p-4">
+<p class="text-xs font-bold uppercase">Electrical Engineering</p>
+<p class="text-[10px] text-on-surface-variant">Basic Circuitry</p>
+</td>
+<td class="p-4 text-xs">10:45 AM - 12:15 PM</td>
+<td class="p-4">
+<span class="inline-block px-2 py-1 text-[9px] font-bold uppercase tracking-widest bg-black text-white">PENDING</span>
+</td>
+<td class="p-4 text-right">
+<button class="text-[10px] font-bold uppercase tracking-widest text-primary border border-primary px-3 py-1">Mark Now</button>
+</td>
+</tr>
+<tr>
+<td class="p-4 text-xs font-bold">ME-305</td>
+<td class="p-4">
+<p class="text-xs font-bold uppercase">Mechanical Engineering</p>
+<p class="text-[10px] text-on-surface-variant">Thermodynamics II</p>
+</td>
+<td class="p-4 text-xs">01:00 PM - 02:30 PM</td>
+<td class="p-4">
+<span class="inline-block px-2 py-1 text-[9px] font-bold uppercase tracking-widest bg-neutral-200 text-black">COMPLETED</span>
+</td>
+<td class="p-4 text-right">
+<button class="text-[10px] font-bold uppercase tracking-widest hover:underline">View Log</button>
+</td>
+</tr>
+<tr>
+<td class="p-4 text-xs font-bold">MA-202</td>
+<td class="p-4">
+<p class="text-xs font-bold uppercase">Mathematics Dept</p>
+<p class="text-[10px] text-on-surface-variant">Discrete Structures</p>
+</td>
+<td class="p-4 text-xs">02:45 PM - 04:15 PM</td>
+<td class="p-4">
+<span class="inline-block px-2 py-1 text-[9px] font-bold uppercase tracking-widest bg-black text-white">IN-PROGRESS</span>
+</td>
+<td class="p-4 text-right">
+<button class="text-[10px] font-bold uppercase tracking-widest text-primary border border-primary px-3 py-1">Mark Now</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Side Panel: Quick Context -->
+<div class="space-y-8">
+<!-- Faculty Overview Card -->
+<div class="bg-inverse-surface text-inverse-on-surface p-8">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 bg-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="school">school</span>
+</div>
+<div>
+<h4 class="text-sm font-bold uppercase tracking-widest">Faculty On-Duty</h4>
+<p class="text-xs opacity-70">Semester 2024 (Fall)</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between border-b border-white/10 pb-2">
+<span class="text-[10px] uppercase font-bold tracking-widest opacity-60">Faculty Lead</span>
+<span class="text-xs font-bold">Prof. Alan Turing</span>
+</div>
+<div class="flex justify-between border-b border-white/10 pb-2">
+<span class="text-[10px] uppercase font-bold tracking-widest opacity-60">Dept Code</span>
+<span class="text-xs font-bold">EDU-ATT-04</span>
+</div>
+<div class="flex justify-between">
+<span class="text-[10px] uppercase font-bold tracking-widest opacity-60">System Role</span>
+<span class="text-[10px] px-2 py-0.5 bg-white text-black font-black uppercase">Attendance Admin</span>
+</div>
+</div>
+</div>
+<!-- Informational Block -->
+<div class="bg-surface-container p-8">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+<div>
+<h4 class="text-xs font-black uppercase tracking-widest mb-2">Protocol Note</h4>
+<p class="text-[11px] leading-relaxed text-on-surface-variant">
+                                    All attendance records must be finalized within 24 hours of the session completion. Unmarked sessions will be flagged for departmental review at midnight.
+                                </p>
+</div>
+</div>
+</div>
+<!-- Visual Accent / Secondary Stats -->
+<div class="relative h-48 group overflow-hidden border border-outline-variant">
+<div class="absolute inset-0 bg-neutral-900 flex flex-col justify-end p-6 text-white z-10">
+<h5 class="text-xs font-bold uppercase tracking-widest mb-1">Campus Presence</h5>
+<p class="text-3xl font-black tracking-tighter">2,481/2,600</p>
+<p class="text-[10px] uppercase tracking-tighter opacity-70 mt-2">Aggregated Live Data</p>
+</div>
+<img alt="Modern minimalist campus building architecture" class="absolute inset-0 w-full h-full object-cover opacity-30 grayscale contrast-125 transition-transform duration-700 group-hover:scale-110" data-alt="Monochromatic photograph of architectural minimalist university building facade with sharp shadows and geometric windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdf6onysMQr3WjjIKwaibg4cCAUSdgLtU-6DVCCaKHnqEO9fBtDOhWDeJiMdXUkZNGn2FKaesfOt6npLhhRbPzjWgtpnfnBxa_CYzx9hq67bCkfWi6NkOwFCPcgJdLYtuRenKAa2QftM8x1K5ppvcEAg6RyOOIbbq8jMkD44SwOKwXso6VN8CHxNp1uMWX4v2HFoEve-NuaVdBLsROpVsWvKyDijyamgch_r5-1wMt8SRvaq2LsBIlsWzIZ7bVUGHr-UF43Il_eEk"/>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation (Strict Rule: No bottom border) -->
+<nav class="md:hidden bg-white border-t-0 flex justify-around items-center h-16 w-full fixed bottom-0 z-50">
+<a class="flex flex-col items-center justify-center text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-500" href="#">
+<span class="material-symbols-outlined" data-icon="edit_calendar">edit_calendar</span>
+<span class="text-[10px] font-bold uppercase">Mark</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-500" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-[10px] font-bold uppercase">Log</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-500" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-[10px] font-bold uppercase">Report</span>
+</a>
+</nav>
+</body></html>

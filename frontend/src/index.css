@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-on-error-container: #410002;
+  --color-primary-fixed: #5e5e5e;
+  --color-on-secondary: #ffffff;
+  --color-tertiary: #3a3c3c;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container: #eeeeee;
+  --color-primary-container: #3b3b3b;
+  --color-on-tertiary-fixed: #ffffff;
+  --color-secondary-container: #d5d4d4;
+  --color-surface-container-high: #e8e8e8;
+  --color-on-error: #ffffff;
+  --color-secondary-fixed-dim: #acabab;
+  --color-on-background: #1a1c1c;
+  --color-inverse-primary: #c6c6c6;
+  --color-inverse-surface: #2f3131;
+  --color-on-tertiary-container: #ffffff;
+  --color-secondary-fixed: #c7c6c6;
+  --color-surface-dim: #dadada;
+  --color-primary: #000000;
+  --color-on-surface: #1a1c1c;
+  --color-outline-variant: #c6c6c6;
+  --color-on-primary: #e2e2e2;
+  --color-on-tertiary: #e2e2e2;
+  --color-surface-variant: #e2e2e2;
+  --color-on-secondary-container: #1b1c1c;
+  --color-error: #ba1a1a;
+  --color-on-primary-container: #ffffff;
+  --color-surface-container-highest: #e2e2e2;
+  --color-on-primary-fixed: #ffffff;
+  --color-tertiary-fixed: #5d5f5f;
+  --color-background: #f9f9f9;
+  --color-surface: #f9f9f9;
+  --color-surface-bright: #f9f9f9;
+  --color-surface-container-low: #f3f3f3;
+  --color-on-surface-variant: #474747;
+  --color-on-secondary-fixed: #1b1c1c;
+  --color-primary-fixed-dim: #474747;
+  --color-on-tertiary-fixed-variant: #e2e2e2;
+  --color-outline: #777777;
+  --color-error-container: #ffdad6;
+  --color-tertiary-container: #737575;
+  --color-surface-tint: #5e5e5e;
+  --color-inverse-on-surface: #f1f1f1;
+  --color-secondary: #5e5e5e;
+  --color-on-primary-fixed-variant: #e2e2e2;
+  --color-on-secondary-fixed-variant: #3b3b3c;
+  --color-tertiary-fixed-dim: #454747;
+
+  --font-headline: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-label: 'Inter', sans-serif;
+
+  --text-display-md: 2.25rem;
+  --text-label-md: 0.875rem;
+  --text-label-sm: 0.75rem;
+  --text-body-lg: 1rem;
+  --text-body-md: 0.875rem;
+
+  --radius-DEFAULT: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-full: 0px;
+}
+
+body { font-family: 'Inter', sans-serif; }
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
